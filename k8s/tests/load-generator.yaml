@@ -2,9 +2,9 @@ apiVersion: v1
 kind: Pod
 metadata:
   name: api-load-generator
-  namespace: settleup
+  namespace: got-you-next-time
   labels:
-    app.kubernetes.io/name: settleup-load-generator
+    app.kubernetes.io/name: got-you-next-time-load-generator
 spec:
   restartPolicy: Never
   containers:

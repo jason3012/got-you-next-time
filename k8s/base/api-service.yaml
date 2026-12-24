@@ -4,7 +4,7 @@ metadata:
   name: api
 spec:
   selector:
-    app.kubernetes.io/name: settleup-api
+    app.kubernetes.io/name: got-you-next-time-api
   ports:
     - name: http
       port: 80

@@ -73,7 +73,7 @@
         "score": 0.7449,
         "verdict": "drift",
         "report": ".impeccable/review/diff/hero/report.json",
-        "sideBySide": "/Users/jasonjung/Downloads/Projects/settleUp/.impeccable/review/diff/hero/side-by-side.png",
+        "sideBySide": ".impeccable/review/diff/hero/side-by-side.png",
         "worst": [
           "trail-sign drift 49%",
           "upper-map-marks drift 52%",
@@ -310,7 +310,7 @@
         ],
         "summary": "desktop 71% (drift)",
         "score": 0.7074,
-        "sideBySide": "/Users/jasonjung/Downloads/Projects/settleUp/.impeccable/review/diff/desktop/side-by-side.png",
+        "sideBySide": ".impeccable/review/diff/desktop/side-by-side.png",
         "at": "2026-09-14T16:10:23.680Z"
       },
       "forced": {

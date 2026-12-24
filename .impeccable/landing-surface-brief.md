@@ -1,10 +1,10 @@
 ## Scope
 
-Primary target: `frontend/src/pages/LandingPage.tsx`. Visitor mode: Persuade. The page introduces SettleUp to friend groups and leads to bank connection through authentication. Approved comp: `.impeccable/mocks/landing-option-2.webp`.
+Primary target: `frontend/src/pages/LandingPage.tsx`. Visitor mode: Persuade. The page introduces Got You Next Time to friend groups and leads to bank connection through authentication. Approved comp: `.impeccable/mocks/landing-option-2.webp`.
 
 ## Direction contract
 
-THESIS: Friends contribute different things over time; SettleUp starts with real bank charges and reveals how the group naturally comes around. Refuse the standard fintech hero beside a polished phone mockup.
+THESIS: Friends contribute different things over time; Got You Next Time starts with real bank charges and reveals how the group naturally comes around. Refuse the standard fintech hero beside a polished phone mockup.
 
 OWN-WORLD: Cream field-journal paper, near-black graphite, terracotta route ink, and sage resolved state. Editorial serif headlines meet exact sans-serif money labels and sparse handwritten annotations. Simple comic ink heads replace photoreal avatars.
 

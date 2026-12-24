@@ -1,6 +1,6 @@
 apiVersion: 1
 providers:
-  - name: SettleUp
+  - name: Got You Next Time
     type: file
     disableDeletion: true
     options:

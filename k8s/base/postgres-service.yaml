@@ -5,7 +5,7 @@ metadata:
 spec:
   clusterIP: None
   selector:
-    app.kubernetes.io/name: settleup-postgres
+    app.kubernetes.io/name: got-you-next-time-postgres
   ports:
     - name: postgres
       port: 5432

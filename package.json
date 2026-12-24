@@ -1,8 +1,8 @@
 {
-  "name": "settleup-tooling",
+  "name": "got-you-next-time-tooling",
   "version": "0.0.0",
   "private": true,
-  "description": "Local tooling commands for SettleUp",
+  "description": "Local tooling commands for Got You Next Time",
   "engines": {
     "node": ">=20"
   },

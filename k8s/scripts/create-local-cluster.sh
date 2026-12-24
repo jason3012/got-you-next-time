@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if ! kind get clusters | grep -qx settleup; then
-  kind create cluster --name settleup --config k8s/kind-config.yaml
+if ! kind get clusters | grep -qx got-you-next-time; then
+  kind create cluster --name got-you-next-time --config k8s/kind-config.yaml
 fi
-kind load docker-image settleup-api:local --name settleup
+kind load docker-image got-you-next-time-api:local --name got-you-next-time
 
 helm upgrade --install ingress-nginx ingress-nginx \
   --repo https://kubernetes.github.io/ingress-nginx \
@@ -30,7 +30,7 @@ helm upgrade --install metrics-server metrics-server \
 kubectl rollout status deployment/ingress-nginx-controller -n ingress-nginx --timeout=180s
 kubectl rollout status deployment/metrics-server -n kube-system --timeout=180s
 kubectl apply -k k8s/overlays/local
-kubectl rollout status statefulset/postgres -n settleup --timeout=180s
-kubectl rollout status deployment/api -n settleup --timeout=180s
-kubectl rollout status deployment/prometheus -n settleup --timeout=180s
-kubectl rollout status deployment/grafana -n settleup --timeout=180s
+kubectl rollout status statefulset/postgres -n got-you-next-time --timeout=180s
+kubectl rollout status deployment/api -n got-you-next-time --timeout=180s
+kubectl rollout status deployment/prometheus -n got-you-next-time --timeout=180s
+kubectl rollout status deployment/grafana -n got-you-next-time --timeout=180s

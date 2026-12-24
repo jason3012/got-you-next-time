@@ -11,11 +11,11 @@
         <relativePath/>
     </parent>
 
-    <groupId>com.settleup</groupId>
-    <artifactId>settleup-api</artifactId>
+    <groupId>com.gotyounexttime</groupId>
+    <artifactId>got-you-next-time-api</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>settleup-api</name>
-    <description>SettleUp API</description>
+    <name>got-you-next-time-api</name>
+    <description>Got You Next Time API</description>
 
     <properties>
         <java.version>21</java.version>

@@ -1,7 +1,7 @@
 {
   "regions": [
     {"id":"paper-texture","kind":"texture","grid":"F0:G0","note":"clean warm cream fibrous sketch paper with no ink"},
-    {"id":"wordmark","kind":"text","grid":"A0:C0","note":"SettleUp editorial serif wordmark"},
+    {"id":"wordmark","kind":"text","grid":"A0:C0","note":"Got You Next Time editorial serif wordmark"},
     {"id":"sign-in","kind":"control","grid":"H0:I0","note":"Sign in text action"},
     {"id":"menu","kind":"control","grid":"J0:J0","note":"three graphite horizontal menu strokes"},
     {"id":"headline","kind":"text","grid":"A1:H1","note":"two-line headline We get each other next time in large black editorial serif"},

@@ -1,6 +1,6 @@
 # Settlement algorithm
 
-SettleUp calculates one net balance for each group member:
+Got You Next Time calculates one net balance for each group member:
 
 ```text
 net balance = total paid - total owed

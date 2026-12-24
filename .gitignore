@@ -28,6 +28,7 @@ k8s/overlays/local/secrets.env
 !AGENTS.md
 !DESIGN.md
 !PRODUCT.md
+!got-you-next-time-build-spec.md
 !.agents/**/*.md
 !.impeccable/**/*.md
 !docs/api.md

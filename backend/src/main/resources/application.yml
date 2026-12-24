@@ -1,11 +1,11 @@
 spring:
   application:
-    name: settleup-api
+    name: got-you-next-time-api
   profiles:
     default: local
   datasource:
-    url: jdbc:postgresql://localhost:5432/${POSTGRES_DB:settleup}
-    username: ${POSTGRES_USER:settleup}
+    url: jdbc:postgresql://localhost:5432/${POSTGRES_DB:got_you_next_time}
+    username: ${POSTGRES_USER:got_you_next_time}
     password: ${POSTGRES_PASSWORD:localdevpassword}
   jpa:
     open-in-view: false
@@ -42,7 +42,7 @@ logging:
 
 security:
   jwt:
-    issuer: settleup-api
+    issuer: got-you-next-time-api
     ttl: PT1H
     refresh-ttl: P30D
     secret: ${JWT_SECRET}

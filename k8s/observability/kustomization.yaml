@@ -1,6 +1,6 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
-namespace: settleup
+namespace: got-you-next-time
 resources:
   - prometheus.yaml
   - grafana.yaml
@@ -14,8 +14,8 @@ configMapGenerator:
   - name: grafana-dashboards-provider
     files:
       - provisioning/dashboards/dashboard.yml
-  - name: grafana-settleup-dashboard
+  - name: grafana-got-you-next-time-dashboard
     files:
-      - dashboards/settleup-overview.json
+      - dashboards/got-you-next-time-overview.json
 generatorOptions:
   disableNameSuffixHash: true

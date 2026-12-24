@@ -1,5 +1,5 @@
 ---
-name: SettleUp
+name: Got You Next Time
 description: A field-note money trail for friends who get one another next time.
 colors:
   route-terracotta: "#D57B4E"
@@ -69,13 +69,13 @@ components:
     padding: "22px"
 ---
 
-# Design System: SettleUp
+# Design System: Got You Next Time
 
 ## Overview
 
 **Creative North Star: "The Friends' Field Notebook"**
 
-SettleUp should feel like a shared page passed around a table: candid, useful, lightly imperfect, and easy to understand. Its warmth comes from cream paper, graphite marks, sparse terracotta routes, and intentionally simple comic faces—not from decorative excess. Notion-like restraint keeps the raw sketch language legible and trustworthy around real money.
+Got You Next Time should feel like a shared page passed around a table: candid, useful, lightly imperfect, and easy to understand. Its warmth comes from cream paper, graphite marks, sparse terracotta routes, and intentionally simple comic faces—not from decorative excess. Notion-like restraint keeps the raw sketch language legible and trustworthy around real money.
 
 The system pairs a bold rounded grotesk with exact, quiet sans-serif data and a handwritten face used only for annotations. Motion tells the product story: separate purchases trace toward a shared state, then phone views reveal the whole friend circle. Product screens inherit the material more quietly so transactions and balances stay primary.
 

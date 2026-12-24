@@ -10,7 +10,7 @@ export function AppShell() {
   return (
     <div className="app-shell">
       <header className="app-header">
-        <NavLink className="app-wordmark" to="/app">SettleUp</NavLink>
+        <NavLink className="app-wordmark" to="/app">Got You Next Time</NavLink>
         <div className="app-person"><span>{user?.displayName}</span><button className="icon-button" type="button" onClick={logout} aria-label="Sign out"><LogOut /></button></div>
         <DrawablyDivider roughness={0.65} boil={0.12} />
       </header>

@@ -74,7 +74,7 @@
         "score": 0.7449,
         "verdict": "drift",
         "report": ".impeccable/review/diff/hero/report.json",
-        "sideBySide": "/Users/jasonjung/Downloads/Projects/settleUp/.impeccable/review/diff/hero/side-by-side.png",
+        "sideBySide": ".impeccable/review/diff/hero/side-by-side.png",
         "worst": [
           "jamie-amount contradicted 39%",
           "trail-label contradicted 45%",

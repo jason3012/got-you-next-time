@@ -41,7 +41,7 @@ export function AuthPage() {
       }
       navigate(searchParams.get('intent') === 'connect' ? '/app?connect=1' : '/app')
     } catch (caught) {
-      setError(caught instanceof ApiClientError ? caught.message : 'We could not reach SettleUp. Check that the backend is running and try again.')
+      setError(caught instanceof ApiClientError ? caught.message : 'We could not reach Got You Next Time. Check that the backend is running and try again.')
     }
   })
 
@@ -62,7 +62,7 @@ export function AuthPage() {
             <DrawablyButton type="submit" variant="solid" state={isSubmitting ? 'loading' : 'idle'} disabled={isSubmitting}>{mode === 'login' ? 'Open my notebook' : 'Create my notebook'} <ArrowRight /></DrawablyButton>
           </form>
         </Tabs.Root>
-        <small>Bank connections are handled securely through Plaid. SettleUp never receives your bank password.</small>
+        <small>Bank connections are handled securely through Plaid. Got You Next Time never receives your bank password.</small>
       </section>
     </main>
   )

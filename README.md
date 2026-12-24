@@ -1,8 +1,8 @@
-# SettleUp
+# Got You Next Time
 
-SettleUp helps friends split purchases they already made. It syncs transactions through Plaid, suggests purchases a group may want to share, and shows who should pay whom. A purchase enters the group ledger when someone shares it or confirms a suggestion. Friends can also enter cash purchases and other expenses manually.
+Got You Next Time helps friends split purchases they already made. It syncs transactions through Plaid, suggests purchases a group may want to share, and shows who should pay whom. A purchase enters the group ledger when someone shares it or confirms a suggestion. Friends can also enter cash purchases and other expenses manually.
 
-[Watch the 90-second product tour](docs/settleup-demo.mp4)
+[Watch the 80-second product tour](docs/got-you-next-time-demo.mp4)
 
 ## Demo · Three Friends Road Trip
 
@@ -10,7 +10,7 @@ Jamie Chen, Noor Patel, and Eli Rivera each synced a separate Plaid Sandbox chec
 
 ### 1. Connect and sync a test bank
 
-**Connect a bank** opens Plaid Link. The screenshot shows Noor finding First Platypus Bank in Sandbox mode. The demo used three custom Sandbox accounts with preset purchases, provisioned through Plaid’s Sandbox API and synced by SettleUp. [Plaid custom Sandbox accounts](https://plaid.com/docs/sandbox/user-custom/)
+**Connect a bank** opens Plaid Link. The screenshot shows Noor finding First Platypus Bank in Sandbox mode. The demo used three custom Sandbox accounts with preset purchases, provisioned through Plaid’s Sandbox API and synced by Got You Next Time. [Plaid custom Sandbox accounts](https://plaid.com/docs/sandbox/user-custom/)
 
 ![Noor’s Plaid Link institution picker showing First Platypus Bank and the Sandbox mode banner](docs/demo/sandbox-00-plaid-link.jpg)
 
@@ -25,25 +25,26 @@ Jamie’s Activity shows 11 synced purchases ready to review. Jamie selects **Sh
 
 ### 3. Noor reviews a suggestion
 
-When Noor syncs her **$31.64** coffee purchase, SettleUp suggests the same group. The inbox shows the reasons, including that the group has shared a purchase from the same merchant. Noor confirms the suggestion and the charge becomes a shared expense.
+When Noor syncs her **$31.64** coffee purchase, Got You Next Time suggests the same group. The inbox shows the reasons, including that the group has shared a purchase from the same merchant. Noor confirms the suggestion and the charge becomes a shared expense.
 
 ![Noor’s Suggestion inbox with a $31.64 coffee purchase, the reasons it was suggested, and controls to accept or reject it](docs/demo/sandbox-03-noor-suggestion.jpg)
 
 ### 4. The group sees who owes whom
 
-Jamie’s view shows the 30 shared expenses, including Eli’s **$24.45** firewood purchase. Eli’s view shows the group’s balances and both suggested transfers. Eli can mark his own payment as paid after sending it outside SettleUp.
+Jamie’s view shows the 30 shared expenses, including Eli’s **$24.45** firewood purchase. Eli’s view shows the group’s balances and both suggested transfers. Eli can mark his own payment as paid after sending it outside Got You Next Time.
 
 <p>
   <img src="docs/demo/sandbox-04-jamie-ledger.jpg" alt="Jamie’s shared ledger showing 30 entries and Eli’s itemized expenses" width="330">
-  <img src="docs/demo/sandbox-05-eli-settlement.jpg" alt="Eli’s settlement view showing all three balances and who pays Jamie" width="330">
 </p>
+
+![Eli’s settlement view showing all three balances and who pays Jamie](docs/demo/sandbox-05-eli-settlement.jpg)
 
 Both demo transfers are still open. Jamie is owed **$254.16** in total.
 
 | Who pays | Who receives | Amount |
 | --- | --- | ---: |
-| Eli Rivera | Jamie Chen | $227.60 |
-| Noor Patel | Jamie Chen | $26.56 |
+| Eli Rivera | Jamie Chen | $227.69 |
+| Noor Patel | Jamie Chen | $26.47 |
 
 ## What it does
 
@@ -75,11 +76,13 @@ The API owns authentication, authorization, transaction classification, expense 
 Docker Desktop, Node.js 22+, and Java 21 are required.
 
 ```bash
-git clone https://github.com/jason3012/got_you_next_time.git && cd got_you_next_time
+git clone https://github.com/jason3012/got-you-next-time.git && cd got-you-next-time
 cp .env.example .env
 ```
 
 In `.env`, replace the JWT and encryption placeholders with separate random Base64 secrets. To try bank linking, add your Plaid Sandbox client ID and secret and keep `PLAID_ENV=sandbox`.
+
+For an existing local installation, keep the database settings and encryption key from your current `.env`. If you clone into a new folder, use the existing Compose project name with `docker compose -p` to reuse its database volume. Sign in again after the upgrade.
 
 ```bash
 docker compose up --build -d
@@ -88,7 +91,7 @@ npm ci --prefix frontend && npm run frontend:dev
 
 Open the client at <http://localhost:5173>, API documentation at <http://localhost:8080/swagger-ui.html> after signing in, and readiness status on the management port at <http://localhost:8081/actuator/health/readiness>.
 
-To try the bank flow with Plaid’s default test data, create a SettleUp account, choose **Connect a bank**, and search for First Platypus Bank. Use Plaid’s published Sandbox credentials, then sync and share a posted purchase. [Plaid Sandbox test credentials](https://plaid.com/docs/sandbox/test-credentials/)
+To try the bank flow with Plaid’s default test data, create a Got You Next Time account, choose **Connect a bank**, and search for First Platypus Bank. Use Plaid’s published Sandbox credentials, then sync and share a posted purchase. [Plaid Sandbox test credentials](https://plaid.com/docs/sandbox/test-credentials/)
 
 ## Why this stack
 
@@ -117,7 +120,7 @@ Measurements below were collected locally on September 22, 2026. Latency results
 | --- | ---: | --- |
 | Backend test suite | 39 passing | `./mvnw verify` with PostgreSQL 16 Testcontainers |
 | Core algorithm coverage | 89.2% lines, 74.7% branches | JaCoCo over classification, splitting, balances, and settlement planning |
-| API image size | 263.5 MiB / 276,329,527 bytes | `docker image inspect settleup-api:latest` |
+| API image size | 263.5 MiB / 276,329,527 bytes | `docker image inspect got-you-next-time-api:latest` |
 | Readiness throughput | 1,567 requests/second | 2,000 requests at concurrency 20 |
 | Readiness p95 latency | 23 ms | ApacheBench local run, zero failed requests |
 | Largest settlement group tested | 1,000 members | Exact-balance unit test producing 500 transfers |
@@ -163,4 +166,4 @@ The GitHub Actions workflow tests pull requests, publishes the API image to GHCR
 - [Architecture and security decisions](docs/architecture.md)
 - [Kubernetes runbook](docs/kubernetes.md)
 - [Settlement algorithm](docs/settlement-algorithm.md)
-- [Full build specification](settleup-build-spec.md)
+- [Full build specification](got-you-next-time-build-spec.md)

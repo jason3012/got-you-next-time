@@ -1,3 +1,4 @@
+import { saveToken } from './auth-storage'
 import type {
   ApiError,
   AuthResponse,
@@ -194,7 +195,7 @@ class ApiClient {
       try {
         const refreshed = await this.refreshAccessToken()
         this.setToken(refreshed.accessToken)
-        window.localStorage.setItem('settleup.access-token', refreshed.accessToken)
+        saveToken(refreshed.accessToken)
         return this.request<T>(path, init, false)
       } catch {
         this.setToken(null)

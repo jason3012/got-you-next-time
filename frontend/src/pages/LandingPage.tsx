@@ -67,8 +67,8 @@ export function LandingPage() {
         <div className="trail-stage">
           <section className="comp-frame" style={{ backgroundImage: `url(${paperTexture})` }} aria-labelledby="landing-title">
         <header className="hero-header">
-          <Link className="wordmark" to="/">SettleUp</Link>
-          <nav className="hero-nav" aria-label="Primary navigation"><Link to="/auth">Sign in</Link><button className="menu-button" type="button" aria-label="Jump to how SettleUp works" onClick={() => document.querySelector('#how-it-works')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })}><span aria-hidden="true" /><span aria-hidden="true" /><span aria-hidden="true" /></button></nav>
+          <Link className="wordmark" to="/">Got You Next Time</Link>
+          <nav className="hero-nav" aria-label="Primary navigation"><Link to="/auth">Sign in</Link><button className="menu-button" type="button" aria-label="Jump to how Got You Next Time works" onClick={() => document.querySelector('#how-it-works')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })}><span aria-hidden="true" /><span aria-hidden="true" /><span aria-hidden="true" /></button></nav>
           <DrawablyDivider roughness={0.8} boil={0.14} />
         </header>
         <div className="hero-copy">
@@ -130,7 +130,7 @@ export function LandingPage() {
               </div>
             ))}
           </div>
-          <div className="orbit-copy"><h2 id="story-title">Five phones. One shared trail.</h2><p>Everyone picks up something. SettleUp keeps the bank-backed record and shows when the group is even.</p></div>
+          <div className="orbit-copy"><h2 id="story-title">Five phones. One shared trail.</h2><p>Everyone picks up something. Got You Next Time keeps the bank-backed record and shows when the group is even.</p></div>
         </div>
       </section>
 

@@ -1,4 +1,4 @@
-const TOKEN_KEY = 'settleup.access-token'
+const TOKEN_KEY = 'got-you-next-time.access-token'
 
 export function loadToken() {
   return window.localStorage.getItem(TOKEN_KEY)

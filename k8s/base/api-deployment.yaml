@@ -6,7 +6,7 @@ spec:
   replicas: 2
   selector:
     matchLabels:
-      app.kubernetes.io/name: settleup-api
+      app.kubernetes.io/name: got-you-next-time-api
   template:
     metadata:
       annotations:
@@ -14,11 +14,11 @@ spec:
         prometheus.io/path: /actuator/prometheus
         prometheus.io/port: "8081"
       labels:
-        app.kubernetes.io/name: settleup-api
+        app.kubernetes.io/name: got-you-next-time-api
     spec:
       containers:
         - name: api
-          image: settleup-api:latest
+          image: got-you-next-time-api:latest
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
@@ -27,9 +27,9 @@ spec:
               containerPort: 8081
           envFrom:
             - configMapRef:
-                name: settleup-config
+                name: got-you-next-time-config
             - secretRef:
-                name: settleup-secrets
+                name: got-you-next-time-secrets
           resources:
             requests:
               cpu: 100m

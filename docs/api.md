@@ -1,4 +1,4 @@
-# SettleUp API
+# Got You Next Time API
 
 The REST API uses JSON over HTTP. Local base URL: `http://localhost:8080`. Authenticated users can open the interactive documentation at `/swagger-ui.html`; the machine-readable document is at `/v3/api-docs`.
 

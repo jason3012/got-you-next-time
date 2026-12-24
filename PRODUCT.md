@@ -8,15 +8,15 @@ web
 
 ## Users
 
-SettleUp is for friend groups who share meals, trips, housing costs, and everyday purchases. People primarily use it from a phone, either while the group is together or shortly after a purchase, to identify a real charge, share it with the right friends, and see who owes whom without doing the arithmetic themselves.
+Got You Next Time is for friend groups who share meals, trips, housing costs, and everyday purchases. People primarily use it from a phone, either while the group is together or shortly after a purchase, to identify a real charge, share it with the right friends, and see who owes whom without doing the arithmetic themselves.
 
 ## Product Purpose
 
-SettleUp turns bank transaction data into group expenses. A user connects a bank account, reviews imported transactions, assigns a relevant transaction to a friend group, chooses how to split it, and later uses balances and settlement suggestions to close out what the group owes. Success means a real purchase can move from a bank feed to a clear, settled group balance with minimal manual entry or social friction.
+Got You Next Time turns bank transaction data into group expenses. A user connects a bank account, reviews imported transactions, assigns a relevant transaction to a friend group, chooses how to split it, and later uses balances and settlement suggestions to close out what the group owes. Success means a real purchase can move from a bank feed to a clear, settled group balance with minimal manual entry or social friction.
 
 ## Positioning
 
-Bank-transaction import is the product's main differentiator and the foundation of its purpose, not an optional convenience. SettleUp begins with purchases that actually occurred and lets users turn them into shared expenses. Manual expenses support the workflow, but the product should not present itself primarily as a manual ledger.
+Bank-transaction import is the product's main differentiator and the foundation of its purpose, not an optional convenience. Got You Next Time begins with purchases that actually occurred and lets users turn them into shared expenses. Manual expenses support the workflow, but the product should not present itself primarily as a manual ledger.
 
 ## Operating Context
 
@@ -32,7 +32,7 @@ The central workflow is: register or sign in, create or join a group, connect a 
 
 ## Brand Commitments
 
-The product name is SettleUp. Its voice should be simple, informal, and friend-group oriented rather than corporate or traditionally financial. The user has made a conceptual-sketch identity, Notion-like simplicity, restrained clean motion, phone-first presentation, cream and near-black foundations, and earthy accents binding visual constraints; their detailed implementation belongs in the visual design record created after initialization.
+The product name is Got You Next Time. Its voice should be simple, informal, and friend-group oriented rather than corporate or traditionally financial. The user has made a conceptual-sketch identity, Notion-like simplicity, restrained clean motion, phone-first presentation, cream and near-black foundations, and earthy accents binding visual constraints; their detailed implementation belongs in the visual design record created after initialization.
 
 ## Evidence on Hand
 

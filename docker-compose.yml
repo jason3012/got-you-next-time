@@ -19,7 +19,7 @@ services:
   api:
     build:
       context: ./backend
-    image: settleup-api:local
+    image: got-you-next-time-api:local
     restart: unless-stopped
     environment:
       SPRING_PROFILES_ACTIVE: docker

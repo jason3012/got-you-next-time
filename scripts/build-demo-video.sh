@@ -4,7 +4,7 @@ set -euo pipefail
 
 PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DEMO_TMP="$(mktemp -d)"
-OUTPUT="$PROJECT_ROOT/docs/settleup-demo.mp4"
+OUTPUT="$PROJECT_ROOT/docs/got-you-next-time-demo.mp4"
 
 cleanup() {
   rm -r "$DEMO_TMP"
@@ -51,14 +51,13 @@ rsvg-convert -w 1920 -h 1080 \
   -o "$DEMO_TMP/metrics.png" "$PROJECT_ROOT/docs/demo/metrics.svg"
 
 render_card "$DEMO_TMP/intro.png" "$DEMO_TMP/01.mp4"
-render_slide "$PROJECT_ROOT/.impeccable/review/hero-phase7-final.png" "$DEMO_TMP/02.mp4" "0xf5e6d8"
-render_slide "$PROJECT_ROOT/.impeccable/review/phase7-auth.png" "$DEMO_TMP/03.mp4" "0xf5e6d8"
-render_slide "$PROJECT_ROOT/.impeccable/review/phase7-dashboard-final.png" "$DEMO_TMP/04.mp4" "0xf5e6d8"
-render_slide "$PROJECT_ROOT/.impeccable/review/phase7-group-top.png" "$DEMO_TMP/05.mp4" "0xf5e6d8"
-render_slide "$PROJECT_ROOT/.impeccable/review/phase7-group-expenses.png" "$DEMO_TMP/06.mp4" "0xf5e6d8"
-render_slide "$PROJECT_ROOT/.impeccable/review/phase7-mobile-final.png" "$DEMO_TMP/07.mp4" "0xf5e6d8"
-render_slide "$PROJECT_ROOT/docs/grafana-dashboard.png" "$DEMO_TMP/08.mp4" "0x101216"
-render_card "$DEMO_TMP/metrics.png" "$DEMO_TMP/09.mp4"
+render_slide "$PROJECT_ROOT/docs/demo/sandbox-00-plaid-link.jpg" "$DEMO_TMP/02.mp4" "0xf5e6d8"
+render_slide "$PROJECT_ROOT/docs/demo/sandbox-01-jamie-activity.jpg" "$DEMO_TMP/03.mp4" "0xf5e6d8"
+render_slide "$PROJECT_ROOT/docs/demo/sandbox-02-jamie-share.jpg" "$DEMO_TMP/04.mp4" "0xf5e6d8"
+render_slide "$PROJECT_ROOT/docs/demo/sandbox-03-noor-suggestion.jpg" "$DEMO_TMP/05.mp4" "0xf5e6d8"
+render_slide "$PROJECT_ROOT/docs/demo/sandbox-04-jamie-ledger.jpg" "$DEMO_TMP/06.mp4" "0xf5e6d8"
+render_slide "$PROJECT_ROOT/docs/demo/sandbox-05-eli-settlement.jpg" "$DEMO_TMP/07.mp4" "0xf5e6d8"
+render_card "$DEMO_TMP/metrics.png" "$DEMO_TMP/08.mp4"
 
 for segment in "$DEMO_TMP"/*.mp4; do
   printf "file '%s'\n" "$segment" >> "$DEMO_TMP/segments.txt"

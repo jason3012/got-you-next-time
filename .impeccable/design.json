@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generatedAt": "2026-09-14T01:35:00Z",
-  "title": "Design System: SettleUp",
+  "title": "Design System: Got You Next Time",
   "extensions": {
     "colorMeta": {
       "route-terracotta": { "role": "primary", "displayName": "Route Terracotta", "canonical": "#D57B4E", "tonalRamp": ["#382017", "#5C3425", "#814934", "#A85F42", "#D57B4E", "#E59D78", "#F0C2A7", "#F8E9DB"] },
@@ -81,7 +81,7 @@
   ],
   "narrative": {
     "northStar": "The Friends' Field Notebook",
-    "overview": "SettleUp should feel like a shared page passed around a table: candid, useful, lightly imperfect, and easy to understand. Its warmth comes from cream paper, graphite marks, sparse terracotta routes, and intentionally simple comic faces—not from decorative excess. Notion-like restraint keeps the raw sketch language legible and trustworthy around real money. The system pairs a bold rounded grotesk with exact, quiet sans-serif data and a handwritten face used only for annotations. Motion tells the product story: separate purchases trace toward a shared state, then phone views reveal the whole friend circle. Product screens inherit the material more quietly so transactions and balances stay primary.",
+    "overview": "Got You Next Time should feel like a shared page passed around a table: candid, useful, lightly imperfect, and easy to understand. Its warmth comes from cream paper, graphite marks, sparse terracotta routes, and intentionally simple comic faces—not from decorative excess. Notion-like restraint keeps the raw sketch language legible and trustworthy around real money. The system pairs a bold rounded grotesk with exact, quiet sans-serif data and a handwritten face used only for annotations. Motion tells the product story: separate purchases trace toward a shared state, then phone views reveal the whole friend circle. Product screens inherit the material more quietly so transactions and balances stay primary.",
     "keyCharacteristics": ["Real transaction data is the visual and functional center of gravity.", "Roughness lives in drawn controls, dividers, routes, and sparse annotations.", "People are minimal comic marks or initials, never photographic or AI-realistic portraits.", "Phone layouts are canonical; wider layouts add breathing room rather than more decoration."],
     "rules": [
       { "name": "Sparse Route", "body": "Terracotta should point, trace, or activate; it should not wash entire content surfaces.", "section": "colors" },

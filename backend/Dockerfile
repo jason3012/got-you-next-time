@@ -9,9 +9,9 @@ RUN rm src/main/resources/application-local.yml && ./mvnw -B -DskipTests package
 
 FROM eclipse-temurin:21-jre-alpine
 
-RUN addgroup -S -g 10001 settleup && adduser -S -u 10001 -G settleup settleup
+RUN addgroup -S -g 10001 gotyounexttime && adduser -S -u 10001 -G gotyounexttime gotyounexttime
 WORKDIR /app
-COPY --from=build --chown=settleup:settleup /workspace/target/settleup-api-*.jar app.jar
+COPY --from=build --chown=gotyounexttime:gotyounexttime /workspace/target/got-you-next-time-api-*.jar app.jar
 
 USER 10001:10001
 EXPOSE 8080

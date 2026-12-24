@@ -1,4 +1,4 @@
-# SettleUp architecture
+# Got You Next Time architecture
 
 ## System overview
 
