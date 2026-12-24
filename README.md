@@ -1,10 +1,49 @@
 # SettleUp
 
-SettleUp turns bank activity into shared expenses, balances, and a practical path back to even. Instead of asking everyone to enter every purchase by hand, it imports transactions through Plaid, identifies likely group expenses, and asks a person to confirm or reject each suggestion before money moves into a group ledger.
-
-That review step is the important difference: detection removes repetitive entry, but people keep control when a merchant, amount, or category is ambiguous. Manual expenses remain available when a transaction is missing or cash was used.
+SettleUp helps friends split purchases they already made. It syncs transactions through Plaid, suggests purchases a group may want to share, and shows who should pay whom. A purchase enters the group ledger when someone shares it or confirms a suggestion. Friends can also enter cash purchases and other expenses manually.
 
 [Watch the 90-second product tour](docs/settleup-demo.mp4)
+
+## Demo · Three Friends Road Trip
+
+Jamie Chen, Noor Patel, and Eli Rivera each synced a separate Plaid Sandbox checking account. Each person shared 10 purchases with the group and kept one personal purchase out of the ledger. The group split **30 expenses totaling $1,275.12** equally among the three friends.
+
+### 1. Connect and sync a test bank
+
+**Connect a bank** opens Plaid Link. The screenshot shows Noor finding First Platypus Bank in Sandbox mode. The demo used three custom Sandbox accounts with preset purchases, provisioned through Plaid’s Sandbox API and synced by SettleUp. [Plaid custom Sandbox accounts](https://plaid.com/docs/sandbox/user-custom/)
+
+![Noor’s Plaid Link institution picker showing First Platypus Bank and the Sandbox mode banner](docs/demo/sandbox-00-plaid-link.jpg)
+
+### 2. Jamie shares a purchase from Activity
+
+Jamie’s Activity shows 11 synced purchases ready to review. Jamie selects **Share** on a **$52.68** coffee charge, chooses the road trip group, and adds it as an equal split.
+
+<p>
+  <img src="docs/demo/sandbox-01-jamie-activity.jpg" alt="Jamie’s Activity showing a connected checking account and the $52.68 coffee charge" width="330">
+  <img src="docs/demo/sandbox-02-jamie-share.jpg" alt="Jamie’s share dialog with the road trip group and an equal split selected" width="330">
+</p>
+
+### 3. Noor reviews a suggestion
+
+When Noor syncs her **$31.64** coffee purchase, SettleUp suggests the same group. The inbox shows the reasons, including that the group has shared a purchase from the same merchant. Noor confirms the suggestion and the charge becomes a shared expense.
+
+![Noor’s Suggestion inbox with a $31.64 coffee purchase, the reasons it was suggested, and controls to accept or reject it](docs/demo/sandbox-03-noor-suggestion.jpg)
+
+### 4. The group sees who owes whom
+
+Jamie’s view shows the 30 shared expenses, including Eli’s **$24.45** firewood purchase. Eli’s view shows the group’s balances and both suggested transfers. Eli can mark his own payment as paid after sending it outside SettleUp.
+
+<p>
+  <img src="docs/demo/sandbox-04-jamie-ledger.jpg" alt="Jamie’s shared ledger showing 30 entries and Eli’s itemized expenses" width="330">
+  <img src="docs/demo/sandbox-05-eli-settlement.jpg" alt="Eli’s settlement view showing all three balances and who pays Jamie" width="330">
+</p>
+
+Both demo transfers are still open. Jamie is owed **$254.16** in total.
+
+| Who pays | Who receives | Amount |
+| --- | --- | ---: |
+| Eli Rivera | Jamie Chen | $227.60 |
+| Noor Patel | Jamie Chen | $26.56 |
 
 ## What it does
 
@@ -33,16 +72,23 @@ The API owns authentication, authorization, transaction classification, expense 
 
 ## Local setup
 
-Docker Desktop, Node.js 22+, and Java 21 are required. Copy the example environment file and replace the JWT and encryption placeholders with separate random Base64 secrets; add Plaid Sandbox credentials to exercise bank flows.
+Docker Desktop, Node.js 22+, and Java 21 are required.
 
 ```bash
 git clone https://github.com/jason3012/got_you_next_time.git && cd got_you_next_time
 cp .env.example .env
+```
+
+In `.env`, replace the JWT and encryption placeholders with separate random Base64 secrets. To try bank linking, add your Plaid Sandbox client ID and secret and keep `PLAID_ENV=sandbox`.
+
+```bash
 docker compose up --build -d
 npm ci --prefix frontend && npm run frontend:dev
 ```
 
 Open the client at <http://localhost:5173>, API documentation at <http://localhost:8080/swagger-ui.html> after signing in, and readiness status on the management port at <http://localhost:8081/actuator/health/readiness>.
+
+To try the bank flow with Plaid’s default test data, create a SettleUp account, choose **Connect a bank**, and search for First Platypus Bank. Use Plaid’s published Sandbox credentials, then sync and share a posted purchase. [Plaid Sandbox test credentials](https://plaid.com/docs/sandbox/test-credentials/)
 
 ## Why this stack
 
@@ -75,11 +121,6 @@ Measurements below were collected locally on September 22, 2026. Latency results
 | Readiness throughput | 1,567 requests/second | 2,000 requests at concurrency 20 |
 | Readiness p95 latency | 23 ms | ApacheBench local run, zero failed requests |
 | Largest settlement group tested | 1,000 members | Exact-balance unit test producing 500 transfers |
-
-Resume-ready summary:
-
-- Built a full-stack expense-sharing system that converts synchronized bank activity into reviewed expenses, exact balances, and deterministic settlement plans.
-- Shipped a non-root 263.5 MiB API image with 39 passing backend tests, 89.2% core algorithm line coverage, 23 ms local p95 readiness latency, and a verified 1,000-member settlement case.
 
 ## Verification
 
